@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomás Bianchi | ABOGADO PENALISTA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos (FontAwesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fuentes: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CONFIGURACIÓN DE COLORES -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            beige: '#e7d6c2',     /* RESTAURADO: Beige original */
+                            bordo: '#142840',     /* AZUL NAVY (Estudio, Contacto, Nav) */
+                            blueBg: '#e8f6fd',    /* Fondo Frase */
+                            blueTxt: '#142840',   /* Texto Frase */
+                            crema: '#e7d6c2',     /* Texto Beige Original */
+                            gold: '#e8f6fd',      /* CELESTE CLARO */
+                            realBordo: '#4e0000', /* NUEVO: Bordó específico para la barra superior */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos específicos */
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Hero con el beige original de fondo */
+        .hero-bg {
+            background-color: #e7d6c2;
+            background-image: linear-gradient(rgba(231, 214, 194, 0.9), rgba(231, 214, 194, 0.8)), url('https://images.unsplash.com/photo-1589578527966-8178958859cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Animación para el botón de llamada en el Hero */
+        .urgent-pulse {
+            animation: pulse-blue 2s infinite;
+        }
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(20, 40, 64, 0.2); }
+            70% { box-shadow: 0 0 0 10px rgba(20, 40, 64, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(20, 40, 64, 0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- MARCO SUPERIOR (BORDÓ FIJO) -->
+    <!-- Fondo #4e0000 (brand-realBordo) y texto claro -->
+    <div class="bg-brand-realBordo text-white font-bold py-2 px-4 text-sm tracking-wide border-b border-white/10 flex flex-col md:flex-row justify-center items-center gap-2 md:gap-4 shadow-md z-50 relative">
+        <span class="flex items-center"><i class="fas fa-exclamation-triangle mr-2 text-white/80"></i> Urgencias Penales 24hs:</span>
+        <div class="flex gap-3">
+            <a href="tel:3424671622" class="bg-white text-brand-realBordo px-4 py-1 rounded-full hover:bg-gray-100 transition text-xs font-bold uppercase flex items-center shadow-lg border border-brand-realBordo">
+                <i class="fas fa-phone-alt mr-2"></i> Llamar
+            </a>
+            <a href="https://wa.me/5493424671622" target="_blank" class="bg-[#25D366] text-white px-4 py-1 rounded-full hover:bg-[#128C7E] transition text-xs font-bold uppercase flex items-center shadow-lg border border-white/20">
+                <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- NAVEGACIÓN (Azul Navy) -->
+    <nav class="bg-brand-bordo shadow-xl sticky top-0 z-40 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-24 items-center">
+                <!-- Logo / Nombre -->
+                <div class="flex-shrink-0 flex items-center group">
+                    <a href="#" class="flex items-center gap-4">
+                        <!-- AQUÍ VA TU LOGO -->
+                        <img src="logo.png" onerror="this.style.display='none'" alt="Logo Bianchi" class="h-16 w-auto object-contain">
+                        
+                        <!-- Texto con Nombre y Separador (Efecto Bloque Justificado) -->
+                        <div class="flex flex-col justify-center w-max">
+                            <!-- Título Principal -->
+                            <span class="font-bold text-lg md:text-2xl text-brand-crema tracking-wider leading-none text-center">BIANCHI Y ASOCIADOS</span>
+                            
+                            <!-- Línea Separadora -->
+                            <div class="h-[1px] w-full bg-brand-gold my-1 opacity-70"></div>
+                            
+                            <!-- Subtítulo con tracking expandido para igualar el ancho -->
+                            <span class="text-[10px] md:text-[0.65rem] text-brand-gold font-medium tracking-[0.45em] uppercase leading-none text-center w-full block mr-[-0.45em]">ESTUDIO JURÍDICO</span>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-brand-crema hover:text-brand-gold text-sm font-medium transition">Inicio</a>
+                    <a href="#estudio" class="text-brand-crema hover:text-brand-gold text-sm font-medium transition">El Estudio</a>
+                    <a href="#servicios" class="text-brand-crema hover:text-brand-gold text-sm font-medium transition">Servicios</a>
+                    <a href="#contacto" class="bg-brand-gold text-brand-bordo px-6 py-2 rounded-full font-bold hover:bg-white transition shadow-lg text-sm">
+                        Contacto
+                    </a>
+                </div>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-crema hover:text-brand-gold focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil -->
+        <div class="md:hidden hidden bg-brand-bordo border-t border-brand-gold/20" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#inicio" class="block px-3 py-2 text-brand-crema hover:bg-black/20 rounded-md">Inicio</a>
+                <a href="#estudio" class="block px-3 py-2 text-brand-crema hover:bg-black/20 rounded-md">El Estudio</a>
+                <a href="#servicios" class="block px-3 py-2 text-brand-crema hover:bg-black/20 rounded-md">Servicios</a>
+                <a href="#contacto" class="block px-3 py-2 text-brand-gold font-bold border border-brand-gold mt-4 mx-4 rounded-md">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (INICIO - Fondo Beige) -->
+    <header id="inicio" class="hero-bg min-h-screen flex items-center justify-center text-center px-4 relative text-brand-bordo">
+        <div class="max-w-4xl mx-auto z-10 pt-10">
+            <div class="mb-8 inline-block bg-brand-bordo px-6 py-2 rounded-full shadow-lg">
+                <span class="text-brand-crema text-xs font-semibold uppercase tracking-widest">Defensa Penal Integral</span>
+            </div>
+            <h1 class="font-bold text-4xl md:text-6xl mb-6 leading-tight drop-shadow-sm">
+                Tu libertad es <br/><span class="text-[#142840] font-medium italic">nuestra prioridad</span>
+            </h1>
+            <p class="text-lg md:text-xl text-brand-bordo/80 mb-12 max-w-2xl mx-auto font-medium leading-relaxed">
+                Nos dedicamos prioritariamente a la defensa del imputado, la atención de urgencias penales, la representación de condenados durante la ejecución de la pena y el acompañamiento de víctimas duarante el proceso. Garantizamos una actuación inmediata y estratégica en cada etapa del proceso.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <a href="tel:3424671622" class="bg-brand-bordo text-brand-crema px-8 py-3 rounded-full shadow-lg hover:bg-[#0a1420] transition duration-300 font-bold text-sm urgent-pulse flex items-center justify-center gap-2">
+                    <i class="fas fa-phone-alt"></i> Urgencias 24HS
+                </a>
+                <a href="#servicios" class="bg-transparent border-2 border-brand-bordo text-brand-bordo px-8 py-3 rounded-full hover:bg-brand-bordo hover:text-brand-crema transition duration-300 font-bold text-sm">
+                    Ver Servicios
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- EL ESTUDIO (Fondo Azul Navy) -->
+    <section id="estudio" class="py-20 bg-brand-bordo text-brand-crema">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                
+                <!-- Texto -->
+                <div class="order-2 md:order-1">
+                    <h4 class="text-brand-gold font-semibold uppercase tracking-widest text-xs mb-3">Trayectoria & Compromiso</h4>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 leading-tight">
+                        Bianchi y Asociados
+                    </h2>
+                    <p class="text-brand-crema/80 mb-6 leading-relaxed text-lg font-light">
+                        En el derecho penal no hay margen para el error. Nuestro estudio se fundó bajo una premisa innegociable: <strong>la defensa técnica sólida y estratégica</strong>. No somos generalistas; nos dedicamos exclusivamente al derecho penal.
+                    </p>
+                    <p class="text-brand-crema/80 mb-8 leading-relaxed text-lg font-light">
+                        Entendemos la complejidad de la situación. Por eso, combinamos excelencia académica con presencia efectiva en tribunales, garantizando respaldo donde el cliente nos necesite.
+                    </p>
+                    
+                    <ul class="space-y-4 text-brand-crema font-medium">
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold text-xs"><i class="fas fa-check"></i></span>
+                            Atención personalizada las 24 horas.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold text-xs"><i class="fas fa-check"></i></span>
+                            Confidencialidad absoluta.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-6 h-6 rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold text-xs"><i class="fas fa-check"></i></span>
+                            Pautas de trabajo claras.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Imagen -->
+                <div class="order-1 md:order-2 relative">
+                    <div class="border border-brand-gold/30 p-2 rounded-2xl absolute -top-4 -right-4 w-full h-full"></div>
+                    <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Estudio Jurídico" 
+                         class="w-full rounded-lg shadow-2xl relative z-10 object-cover h-[500px] brightness-75 hover:brightness-100 transition duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS (Fondo Beige) -->
+    <section id="servicios" class="py-24 bg-brand-beige text-brand-bordo text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Servicios Jurídicos</h2>
+                <div class="w-24 h-1 bg-brand-bordo mx-auto rounded-full"></div>
+                <p class="mt-6 text-brand-bordo/80 max-w-2xl mx-auto font-medium text-lg">
+                    Nos enfocamos principalmente en el derecho penal para garantizar la máxima calidad técnica en cada intervención.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 1. Denuncia de Delitos y Acompañamiento de Víctimas -->
+                <div class="bg-white/50 p-8 rounded-xl border border-brand-bordo/10 hover:border-brand-bordo/50 hover:bg-white transition duration-300 group hover:-translate-y-1 shadow-sm h-full flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-[#142840] mb-6 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-hands-holding-circle"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Denuncia de Delitos y Acompañamiento de Víctimas</h3>
+                        <p class="text-brand-bordo/70 text-sm leading-relaxed mb-6 font-medium">
+                            Asesoramiento integral y contención legal desde el primer momento del hecho delictivo.
+                        </p>
+                    </div>
+                    <a href="#contacto" class="text-[#142840] text-xs font-bold uppercase tracking-wider hover:underline transition">Consultar &rarr;</a>
+                </div>
+
+                <!-- 2. Defensa del Imputado en Todas las Instancias del Proceso -->
+                <div class="bg-white/50 p-8 rounded-xl border border-brand-bordo/10 hover:border-brand-bordo/50 hover:bg-white transition duration-300 group hover:-translate-y-1 shadow-sm h-full flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-[#142840] mb-6 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-gavel"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Defensa del Imputado</h3>
+                        <p class="text-brand-bordo/70 text-sm leading-relaxed mb-6 font-medium">
+                            Defensa técnica en todas las instancias del proceso penal, garantizando el debido proceso.
+                        </p>
+                    </div>
+                    <a href="#contacto" class="text-[#142840] text-xs font-bold uppercase tracking-wider hover:underline transition">Analizar Caso &rarr;</a>
+                </div>
+
+                <!-- 3. Urgencias Penales -->
+                <div class="bg-white/50 p-8 rounded-xl border border-brand-bordo/10 hover:border-brand-bordo/50 hover:bg-white transition duration-300 group hover:-translate-y-1 shadow-sm h-full flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-[#142840] mb-6 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Urgencias Penales</h3>
+                        <p class="text-brand-bordo/70 text-sm leading-relaxed mb-6 font-medium">
+                            Asistencia inmediata en comisarías las 24 horas ante detenciones.
+                        </p>
+                    </div>
+                    <a href="tel:3424671622" class="text-[#142840] text-xs font-bold uppercase tracking-wider hover:underline transition">Llamar Ahora &rarr;</a>
+                </div>
+
+                <!-- 4. Querellas -->
+                <div class="bg-white/50 p-8 rounded-xl border border-brand-bordo/10 hover:border-brand-bordo/50 hover:bg-white transition duration-300 group hover:-translate-y-1 shadow-sm h-full flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-[#142840] mb-6 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-file-signature"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Querellas</h3>
+                        <p class="text-brand-bordo/70 text-sm leading-relaxed mb-6 font-medium">
+                            Representación activa de la víctima en el proceso penal para impulsar la investigación y la condena.
+                        </p>
+                    </div>
+                    <a href="#contacto" class="text-[#142840] text-xs font-bold uppercase tracking-wider hover:underline transition">Consultar &rarr;</a>
+                </div>
+
+                <!-- 5. Representación del Condenado -->
+                <div class="bg-white/50 p-8 rounded-xl border border-brand-bordo/10 hover:border-brand-bordo/50 hover:bg-white transition duration-300 group hover:-translate-y-1 shadow-sm h-full flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-[#142840] mb-6 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-lock-open"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Ejecución de la Pena</h3>
+                        <p class="text-brand-bordo/70 text-sm leading-relaxed mb-6 font-medium">
+                            Gestión de libertad condicional, prisión domiciliaria y cómputo de pena tras la condena.
+                        </p>
+                    </div>
+                    <a href="#contacto" class="text-[#142840] text-xs font-bold uppercase tracking-wider hover:underline transition">Solicitar &rarr;</a>
+                </div>
+
+                <!-- 6. Incidentes de Restitución de Efectos -->
+                <div class="bg-white/50 p-8 rounded-xl border border-brand-bordo/10 hover:border-brand-bordo/50 hover:bg-white transition duration-300 group hover:-translate-y-1 shadow-sm h-full flex flex-col justify-between">
+                    <div>
+                        <div class="text-4xl text-[#142840] mb-6 group-hover:scale-110 transition duration-300">
+                            <i class="fas fa-box-open"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Restitución de Efectos</h3>
+                        <p class="text-brand-bordo/70 text-sm leading-relaxed mb-6 font-medium">
+                            Trámites para la recuperación de vehículos y demás bienes secuestrados en el marco de causas penales.
+                        </p>
+                    </div>
+                    <a href="#contacto" class="text-[#142840] text-xs font-bold uppercase tracking-wider hover:underline transition">Gestionar &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRASE DESTACADA (Celeste y Azul) -->
+    <div class="py-24 bg-brand-blueBg flex items-center justify-center">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <i class="fas fa-quote-left text-brand-blueTxt text-3xl mb-6 opacity-30"></i>
+            <h3 class="text-2xl md:text-3xl font-medium text-brand-blueTxt italic leading-relaxed">
+                "La defensa penal no es un trámite, es una lucha constante por la libertad y la dignidad humana contra el poder punitivo del Estado."
+            </h3>
+        </div>
+    </div>
+
+    <!-- CONTACTO (Fondo Azul Navy) -->
+    <section id="contacto" class="py-20 bg-brand-bordo text-brand-crema">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="border border-brand-gold/20 bg-[#0d1b2a] rounded-2xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <!-- Adorno de fondo -->
+                <i class="fas fa-balance-scale absolute -right-10 -bottom-10 text-9xl text-black opacity-20 rotate-12"></i>
+                
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">Contacto Inmediato</h2>
+                    <p class="text-brand-crema/70 mt-3 font-light">Su consulta es confidencial. Respondemos a la brevedad.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
+                    <!-- Formulario -->
+                    <form id="contactForm" action="TU_ID_DE_FORMSPREE_AQUI" method="POST" class="space-y-5">
+                        <input type="text" name="nombre" placeholder="Nombre y Apellido" class="w-full bg-brand-bordo border border-brand-gold/20 text-brand-crema p-4 rounded-lg focus:outline-none focus:border-brand-gold placeholder-brand-crema/40 transition" required>
+                        <input type="tel" name="telefono" placeholder="Teléfono de contacto" class="w-full bg-brand-bordo border border-brand-gold/20 text-brand-crema p-4 rounded-lg focus:outline-none focus:border-brand-gold placeholder-brand-crema/40 transition" required>
+                        <select name="motivo" class="w-full bg-brand-bordo border border-brand-gold/20 text-brand-crema p-4 rounded-lg focus:outline-none focus:border-brand-gold transition">
+                            <option>Motivo de la consulta...</option>
+                            <option>Detención en curso (Urgente)</option>
+                            <option>Defensa penal</option>
+                            <option>Ejecución de pena</option>
+                            <option>Querella / representación de la víctima </option>
+                            <option>Otra </option>
+                        </select>
+                        <textarea name="mensaje" rows="3" placeholder="Breve descripción del caso..." class="w-full bg-brand-bordo border border-brand-gold/20 text-brand-crema p-4 rounded-lg focus:outline-none focus:border-brand-gold placeholder-brand-crema/40 transition" required></textarea>
+                        
+                        <button type="submit" class="w-full bg-brand-gold text-brand-bordo font-bold py-4 rounded-lg uppercase tracking-wider hover:bg-white transition duration-300 shadow-lg">
+                            Enviar Consulta
+                        </button>
+                    </form>
+
+                    <!-- Info Directa -->
+                    <div class="flex flex-col justify-center space-y-8 pl-0 md:pl-8 border-l-0 md:border-l border-brand-gold/20">
+                        <div>
+                            <h4 class="text-brand-gold font-bold uppercase text-xs tracking-widest mb-2">Urgencias 24HS</h4>
+                            <a href="tel:3424671622" class="text-3xl font-bold hover:text-brand-gold transition">342-4671622</a>
+                            <p class="text-sm text-brand-crema/70 mt-1"><i class="fas fa-phone-alt mr-1"></i> Línea Directa</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-brand-gold font-bold uppercase text-xs tracking-widest mb-2">WhatsApp</h4>
+                            <a href="https://wa.me/5493424671622" target="_blank" class="text-2xl hover:text-brand-gold transition">+54 9 3424671622</a>
+                            <p class="text-sm text-brand-crema/70 mt-1"><i class="fab fa-whatsapp mr-1"></i> Mensajería Instantánea</p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-brand-gold font-bold uppercase text-xs tracking-widest mb-2">Email</h4>
+                            <p class="text-lg hover:text-brand-gold transition cursor-pointer">consultasestudiobianchi@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-brand-crema/60 py-8 border-t border-brand-gold/10 text-center text-xs tracking-widest uppercase">
+        <p class="mb-2 font-medium">&copy; 2024 Bianchi y Asociados. Derecho Penal Exclusivo.</p>
+        <p class="opacity-50">Matrícula 10.342 F° 151  T° vi CPASF</p>
+    </footer>
+
+    <script>
+        // Script para manejar el envío con Formspree de manera elegante (sin recargar si es posible)
+        const form = document.getElementById('contactForm');
+        
+        async function handleSubmit(event) {
+            // Verificamos si el usuario puso su ID de formspree. Si sigue el placeholder, mostramos la simulación.
+            const action = form.getAttribute('action');
+            if (action.includes('TU_ID_DE_FORMSPREE_AQUI')) {
+                event.preventDefault();
+                alert('Modo Simulación: Gracias. El Dr. Bianchi revisará su consulta de inmediato. (Configura Formspree para recibir el email real).');
+                form.reset();
+                return;
+            }
+
+            // Si hay un ID real, dejamos que Formspree haga su magia, pero mejoramos la UX con AJAX
+            event.preventDefault();
+            const status = document.querySelector("button[type='submit']");
+            const originalText = status.innerText;
+            
+            status.innerText = "ENVIANDO...";
+            status.disabled = true;
+
+            const data = new FormData(event.target);
+            
+            fetch(event.target.action, {
+                method: form.method,
+                body: data,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    alert('Gracias. Su consulta ha sido enviada con éxito. Nos pondremos en contacto a la brevedad.');
+                    form.reset();
+                } else {
+                    response.json().then(data => {
+                        if (Object.hasOwn(data, 'errors')) {
+                            alert(data["errors"].map(error => error["message"]).join(", "))
+                        } else {
+                            alert("Hubo un problema al enviar el formulario. Por favor intente por WhatsApp.");
+                        }
+                    })
+                }
+            }).catch(error => {
+                alert("Hubo un problema al enviar el formulario. Por favor intente por WhatsApp.");
+            }).finally(() => {
+                status.innerText = originalText;
+                status.disabled = false;
+            });
+        }
+        
+        form.addEventListener("submit", handleSubmit);
+
+        // Menú móvil
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
